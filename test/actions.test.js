@@ -304,10 +304,11 @@ test("two fetches of the same range get different file names", async () => {
     }
   };
   try {
-    const first = await fetchTx({}, []);
+    const first = fetchTx({}, []);
+    const a = await first.result;
     now = "2026-12-15T09:00:01.000Z";
-    const second = await fetchTx({}, []);
-    const [a, b] = [await first.result, await second.result];
+    const second = fetchTx({}, []);
+    const b = await second.result;
     assert.equal(a.file.name, "enablebanking-07a5f1d2-2026-12-01_2026-12-15-20261215T090000Z.json");
     assert.equal(b.file.name, "enablebanking-07a5f1d2-2026-12-01_2026-12-15-20261215T090001Z.json");
     assert.equal(JSON.parse(second.files[0].text).fetched_at, now);

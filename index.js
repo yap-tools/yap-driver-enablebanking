@@ -396,9 +396,7 @@ async function runTransactions(ctx, client) {
   const accountUid = required(ctx, "account_uid");
   const dateFrom = required(ctx, "date_from");
   if (!validDate(dateFrom)) throw ctx.fail("date_from must be a date, YYYY-MM-DD");
-  // One clock read for the default date_to and the fetch time.
-  const now = new Date();
-  const dateTo = optional(ctx, "date_to") ?? todayUtc(now);
+  const dateTo = optional(ctx, "date_to") ?? todayUtc();
   if (!validDate(dateTo)) throw ctx.fail("date_to must be a date, YYYY-MM-DD");
   if (dateTo < dateFrom) throw ctx.fail("date_to is before date_from");
   const inline = inlineParam(ctx);
@@ -419,7 +417,8 @@ async function runTransactions(ctx, client) {
     }
   } while (continuationKey !== undefined);
 
-  const fetchedAt = now.toISOString();
+  // When the last page arrived: the file records what the bank held then.
+  const fetchedAt = new Date().toISOString();
   const document = {
     source: "enablebanking",
     api: API_BASE,
