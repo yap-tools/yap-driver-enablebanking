@@ -1,0 +1,21 @@
+{
+  "name": "yap-driver-enablebanking",
+  "version": "0.1.0",
+  "description": "Read-only open banking driver for Yap Core over Enable Banking's API: banks, consent, sessions, balances, and transactions stored as raw JSON files in the bundle.",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yap-tools/yap-driver-enablebanking.git"
+  },
+  "files": ["index.js", "lib/", "README.md", "LICENSE"],
+  "keywords": ["yap", "yap-driver", "enable-banking", "open-banking", "psd2"],
+  "engines": { "node": ">=20.3" },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "yap": {
+    "driverApi": 1
+  }
+}
