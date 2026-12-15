@@ -30,7 +30,7 @@ kept between runs: each run signs its own short-lived JWT from the config.
 | Field | Kind | Notes |
 |---|---|---|
 | `app_id` | setting | The application id from the Enable Banking Control Panel. Sent as the JWT `kid`. |
-| `private_key` | **secret** | The application's RSA private key, PEM. Bound to `app_id`: changing `app_id` over MCP drops the stored key, so it has to be entered again. |
+| `private_key` | **secret** | The application's RSA private key, PEM (`PRIVATE KEY` or `RSA PRIVATE KEY`). Line breaks don't matter: paste it as-is, even into a single-line field that drops them. A bare base64 body without the BEGIN/END lines is read as `PRIVATE KEY` (PKCS#8). Bound to `app_id`: changing `app_id` over MCP drops the stored key, so it has to be entered again. |
 
 No other fields are accepted. The driver publishes this as a `configSchema`,
 so Yap stores `private_key` encrypted and write-only, and a human enters it
@@ -136,9 +136,11 @@ at boot. `yap driver add` runs Core's contract check at install time.
 
 Create a service on the `enablebanking` driver with `app_id` set. The agent
 authoring it over MCP leaves `private_key` out. Yap then shows a secret form,
-and a human pastes the PEM there. Pinning `actions` to a subset (for example
-everything but `start_auth` and `create_session`) gives agents read access
-without the ability to start new consents.
+and a human pastes the PEM there as-is. The form's single-line input drops
+the PEM's line breaks; the driver re-wraps the key before reading it, so that
+does no harm. Pinning `actions` to a subset (for example everything but
+`start_auth` and `create_session`) gives agents read access without the
+ability to start new consents.
 
 ### 4. Link a bank (consent)
 

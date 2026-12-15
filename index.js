@@ -43,7 +43,7 @@ export const configSchema = {
       label: "Application private key (PEM)",
       description:
         "The RSA private key generated when the application was registered in the Enable Banking Control Panel. " +
-        "Paste the whole PEM, header and footer included.",
+        "Paste the whole PEM, header and footer included. Line breaks don't matter.",
       // The key belongs to one application: a new app_id needs its own key.
       boundTo: ["app_id"],
     },
