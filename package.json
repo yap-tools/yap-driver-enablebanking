@@ -1,6 +1,6 @@
 {
   "name": "yap-driver-enablebanking",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Read-only open banking driver for Yap Core over Enable Banking's API: banks, consent, sessions, balances, and transactions stored as raw JSON files in the bundle.",
   "type": "module",
   "main": "index.js",
